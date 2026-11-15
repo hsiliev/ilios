@@ -2,7 +2,6 @@ package ilios.web
 
 import ilios.HttpError
 import ilios.MILLIS
-import ilios.SLOTS_PER_HOUR
 import ilios.auth.AuthService
 import ilios.badRequest
 import ilios.db.DEFAULT_CHARGE_EFF_PCT
@@ -12,11 +11,9 @@ import ilios.db.MAX_MAX_CHARGE_W
 import ilios.db.MAX_RESERVE
 import ilios.db.MIN_MAX_CHARGE_W
 import ilios.db.locOf
-import ilios.report.CHARGE_END_BEFORE_MS
-import ilios.report.SLOT_MS
 import ilios.report.TARIFFS
+import ilios.report.chargeEndSlot
 import ilios.report.measuredChargingLoadW
-import ilios.report.nightZone
 import ilios.solax.SolaxConnection
 import ilios.solax.SolaxInfo
 import ilios.solax.SolaxRepository
@@ -59,8 +56,9 @@ private fun chargeLoadLimitOf(r: ResultRow): Int? {
     if (!r[Locations.solar]) return null
     val zone = ZoneId.of(r[Locations.tz])
     val today = LocalDate.now(zone)
-    val endSlot = nightZone(today, zone).second * SLOTS_PER_HOUR - (CHARGE_END_BEFORE_MS / SLOT_MS).toInt()
-    return measuredChargingLoadW(slotsByDay(r[Locations.id], today), endSlot, r[Locations.maxChargeW])?.roundToInt()
+    val endSlot = chargeEndSlot(today, zone)
+    return measuredChargingLoadW(slotsByDay(r[Locations.id], today, endSlot), endSlot, r[Locations.maxChargeW])
+        ?.roundToInt()
 }
 
 private fun locationOut(r: ResultRow, info: SolaxInfo?) = LocationOut(

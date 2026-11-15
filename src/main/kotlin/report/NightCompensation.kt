@@ -1,6 +1,7 @@
 package ilios.report
 
 import ilios.PERCENT
+import ilios.SLOTS_PER_HOUR
 import kotlinx.serialization.Serializable
 
 private const val NOON = 12
@@ -18,6 +19,10 @@ fun nightZone(date: java.time.LocalDate, zone: java.time.ZoneId): Pair<Int, Int>
     } else {
         WINTER_NIGHT_FROM to WINTER_NIGHT_TO
     }
+
+/** The slot (of the day) where the night charge should end: [CHARGE_END_BEFORE_MS] before the day zone starts. */
+fun chargeEndSlot(date: java.time.LocalDate, zone: java.time.ZoneId): Int =
+    nightZone(date, zone).second * SLOTS_PER_HOUR - (CHARGE_END_BEFORE_MS / SLOT_MS).toInt()
 
 /**
  * What to put into the battery at night so that the next day needs no daytime grid energy. [dayStartKwh] covers the

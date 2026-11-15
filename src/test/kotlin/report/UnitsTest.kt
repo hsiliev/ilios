@@ -12,6 +12,12 @@ class UnitsTest {
     private val sofia = ZoneId.of("Europe/Sofia")
 
     @Test
+    fun chargeEndsFiveMinutesBeforeTheDayZone() {
+        assertEquals(71, chargeEndSlot(LocalDate.of(2026, 12, 1), sofia)) // 06:00 - 5 min = 05:55
+        assertEquals(83, chargeEndSlot(LocalDate.of(2026, 7, 1), sofia)) // 07:00 - 5 min = 06:55
+    }
+
+    @Test
     fun nightZoneFollowsSummerTime() {
         assertEquals(22 to 6, nightZone(LocalDate.of(2026, 12, 1), sofia))
         assertEquals(23 to 7, nightZone(LocalDate.of(2026, 7, 1), sofia))

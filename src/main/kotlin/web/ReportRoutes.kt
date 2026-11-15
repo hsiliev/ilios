@@ -5,6 +5,7 @@ import ilios.db.Loc
 import ilios.db.locOf
 import ilios.report.Report
 import ilios.report.buildReport
+import ilios.report.chargeEndSlot
 import ilios.report.nightPlans
 import ilios.solax.SolaxReadings
 import ilios.solax.SolaxRepository
@@ -53,7 +54,7 @@ private fun reportOf(loc: Loc, weather: WeatherService): Report {
         load = solar(emptyMap()) { sx.consumption(loc.id) },
         dischargeProfile = solar(emptyList()) { sx.dischargeProfile(loc.id, today) },
         loadByDay = solar(emptyMap()) { sx.loadByDay(loc.id, today) },
-        slotsByDay = solar(emptyMap()) { slotsByDay(loc.id, today) },
+        slotsByDay = solar(emptyMap()) { slotsByDay(loc.id, today, chargeEndSlot(today, ZoneId.of(loc.tz))) },
         plans = solar(emptyMap()) { nightPlans(loc.id) },
         badCloud = solar(emptyMap()) { sx.badProduced(loc.id) },
     )

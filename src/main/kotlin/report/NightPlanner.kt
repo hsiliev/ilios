@@ -120,7 +120,7 @@ class NightPlanner(private val weather: WeatherService, solax: SolaxService) {
         val gap = (CHARGE_END_BEFORE_MS / SLOT_MS).toInt()
         val days = weather.days(loc)
         val stops = chargeStops(
-            slotsByDay(loc.id, local.toLocalDate()),
+            slotsByDay(loc.id, local.toLocalDate(), tTo * SLOTS_PER_HOUR - gap),
             tTo * SLOTS_PER_HOUR - gap,
             minTemps(days),
             days.find { it.date == target }?.tMin,

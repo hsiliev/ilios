@@ -8,6 +8,7 @@ import ilios.report.ChargePoint
 import ilios.report.DischargePoint
 import ilios.report.LoadPoint
 import ilios.report.TodayPoint
+import ilios.report.slotOf
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.greaterEq
@@ -154,9 +155,29 @@ object SolaxReadings {
 
 /**
  * Every stored finished day's 5-minute consumption and charging power, oldest first: the history the charge stops are
- * worked out from (the whole retention of `discharge_days`, not only the days of the discharge profile).
+ * worked out from (the whole retention of `discharge_days`, not only the days of the discharge profile). Yesterday and
+ * today are not in it yet (`dischargeHistoryIfDue` fetches finished days later), but their rows are in `solar_today`:
+ * such a day is added from there when it has reached slot [endSlot], so a night that has just ended (the most
+ * informative one for the coming night) counts at once.
  */
-fun slotsByDay(locationId: Long, today: LocalDate): Map<LocalDate, Map<String, LoadSlot>> = transaction {
+fun slotsByDay(locationId: Long, today: LocalDate, endSlot: Int): Map<LocalDate, Map<String, LoadSlot>> {
+    val stored = storedSlotsByDay(locationId, today)
+    val recent = listOf(today.minusDays(1), today).filter { it !in stored }
+        .mapNotNull { day -> recentSlots(locationId, day, endSlot)?.let { day to it } }
+    return stored + recent
+}
+
+/** The day's slots from `solar_today` (load = panels − battery charge + grid import); null before [endSlot]. */
+private fun recentSlots(locationId: Long, day: LocalDate, endSlot: Int): Map<String, LoadSlot>? {
+    val points = SolaxReadings.today(locationId, day)
+    if (points.none { slotOf(it.t) >= endSlot }) return null
+    return points.associate {
+        val charge = it.batW ?: 0.0
+        it.t to LoadSlot(((it.pvW ?: 0.0) - charge + (it.gridW ?: 0.0)).coerceAtLeast(0.0), charge.coerceAtLeast(0.0))
+    }
+}
+
+private fun storedSlotsByDay(locationId: Long, today: LocalDate): Map<LocalDate, Map<String, LoadSlot>> = transaction {
     DischargeDays.selectAll().where {
         DischargeDays.locationId eq locationId and
             (DischargeDays.day less today.toString()) and
