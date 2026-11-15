@@ -73,6 +73,7 @@ src/test/kotlin/            tests sit in the package of the code they test (same
   weather/WeatherTest.kt      Open-Meteo fetch/parse, events and DB refresh behavior
   solax/Solax*Test.kt         SolaX sync against a fake server (Ktor mock engine; SolaxFixture holds the fake server)
   solax/BatteryScheduleTest.kt   the battery reading slots (hourly, 30 minutes at night, 5 minutes around the charge)
+  solax/RecentNightsTest.kt   slotsByDay with days taken from solar_today; report/NightPlannerTest.kt   the planner end to end
   report/EstimateTest.kt, AdviceNightTest.kt, ControlTest.kt, ChargeStopsTest.kt, ChargeEfficiencyTest.kt, UnitsTest.kt   estimate, night/missed-saving advice, inverter control, charge time with stops, measured efficiency, small helpers
 solax-api.md                 SolaX API reference (read before touching the solax package)
 ```
@@ -141,7 +142,7 @@ Record the result in `solax-api.md` and here when checked:
 - Charges longer than 15 minutes (the cap and the mode over 1-3 hours), and what happens when the cloud connection is lost midway (assumed: the timer still ends it).
 - Another source (the SolaX app, a schedule) changing the mode while ours is active.
 - Command outcomes cannot be read: `apiRequestLog/listByCondition` returned an empty list for real request ids; `status` 3 only says "delivered".
-- The planner's end-to-end behaviour with control on: the decisions of `controlInverter` are unit-tested (`ControlTest`), but no test drives `NightPlanner.check` with `allow_control`.
+- The planner's end-to-end behaviour with control on against the real inverter: `ControlTest` covers the decisions of `controlInverter` and `NightPlannerTest` drives `NightPlanner.check` with `allow_control` on a seeded database (one Push Power command, not re-sent), but only against the mock server.
 
 ### State of the night charge (2026-10-31)
 
