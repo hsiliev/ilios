@@ -22,7 +22,7 @@ command -v sudo >/dev/null || die 'sudo is required'
 log 'Installing packages'
 sudo apt-get update
 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y \
-  git curl ca-certificates rsync openjdk-21-jdk-headless
+  git curl ca-certificates rsync openjdk-25-jdk-headless
 
 if [[ -n "${DOMAIN:-}" ]]; then
   if ! apt-cache policy caddy | grep -q '^  Candidate: [^ (]'; then

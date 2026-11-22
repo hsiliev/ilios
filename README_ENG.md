@@ -16,7 +16,7 @@ The interface, advice texts and emails are in Bulgarian, with dates as `дд.М�
 
 ## Requirements
 
-- JDK 17 or newer (developed on JDK 25)
+- JDK 25
 - Internet access to Open-Meteo
 
 Gradle is provided by the wrapper; nothing else needs installing.

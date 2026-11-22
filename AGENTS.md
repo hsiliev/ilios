@@ -6,7 +6,7 @@
 
 Guiding principle from the owner: **favour simplicity, speed and size over features.** Prefer no new dependencies, no build step for the frontend, no frameworks. Ask before adding libraries.
 
-Stack (fixed by the owner): Kotlin, Ktor (CIO engine), Koin, Exposed, kotlinx.serialization/coroutines, embedded H2. Versions are in `build.gradle.kts` (Kotlin 2.4.x, Ktor 3.6, Exposed 1.5, Koin 4.2, JDK 25 in use). Angus Mail is used for SMTP. Logging is kotlin-logging (`KotlinLogging.logger {}`, a `private val log` per file) over SLF4J and logback (`logback.xml`); see Logging below.
+Stack (fixed by the owner): Kotlin, Ktor (CIO engine), Koin, Exposed, kotlinx.serialization/coroutines, embedded H2. Versions are in `build.gradle.kts` (Kotlin 2.4.x, Ktor 3.6, Exposed 1.5, Koin 4.2, JDK 25 required: `kotlin { jvmToolchain(25) }` in `build.gradle.kts`, `openjdk-25-jdk-headless` in `scripts/install`). Angus Mail is used for SMTP. Logging is kotlin-logging (`KotlinLogging.logger {}`, a `private val log` per file) over SLF4J and logback (`logback.xml`); see Logging below.
 
 ## Keeping this file current (mandatory)
 

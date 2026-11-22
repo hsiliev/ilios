@@ -9,6 +9,8 @@ plugins {
 group = "ilios"
 version = "1.0"
 
+kotlin { jvmToolchain(25) }
+
 repositories { mavenCentral() }
 
 val ktor = "3.6.0"

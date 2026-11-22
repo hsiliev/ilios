@@ -16,7 +16,7 @@ English: [README_ENG.md](README_ENG.md)
 
 ## Изисквания
 
-- JDK 17 или по-нова (разработва се с JDK 25)
+- JDK 25
 - Достъп до интернет за Open-Meteo
 
 Gradle идва с wrapper-а; не е нужно да се инсталира нищо друго.
