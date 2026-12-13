@@ -200,6 +200,7 @@ The real `data/ilios.mv.db` holds the owner's SolaX Client ID/Secret. Starting t
 
 ## Git
 
+- Dependabot (`.github/dependabot.yml`): weekly Gradle dependency update PRs (max 5 open). There are no GitHub Actions workflows, so no `github-actions` ecosystem. Kotlin, Ktor, Exposed and Koin versions are fixed by the owner: review such PRs, do not merge blindly.
 - Remote: `git@github.com:hsiliev/ilios.git` (SSH; HTTPS has no stored credentials), branch `main`.
 - Commit author for this repo is `hsiliev@gmail.com`; the machine's global git email is a work address, so set the author explicitly. Commit messages end with the `Co-Authored-By` trailer requested by the session; ask before pushing.
 - `.gitignore` excludes `data/` (real database), `.idea/`, `.claude/`, build output. No secrets belong in the repo; the Gmail address and app password live only in the environment.
