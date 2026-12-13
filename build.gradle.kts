@@ -31,7 +31,7 @@ dependencies {
     implementation("com.h2database:h2:2.5.252")
     implementation("org.eclipse.angus:angus-mail:2.0.5")
     implementation("io.github.oshai:kotlin-logging-jvm:8.0.6") // logs through SLF4J
-    implementation("ch.qos.logback:logback-classic:1.6.6") // the engine under kotlin-logging, see logback.xml
+    implementation("ch.qos.logback:logback-classic:1.6.8") // the engine under kotlin-logging, see logback.xml
 
     testImplementation("io.ktor:ktor-server-test-host:$ktor")
     testImplementation("io.ktor:ktor-client-mock:$ktor")
