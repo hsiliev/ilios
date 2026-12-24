@@ -13,7 +13,7 @@ kotlin { jvmToolchain(25) }
 
 repositories { mavenCentral() }
 
-val ktor = "3.6.0"
+val ktor = "3.6.2"
 val exposed = "1.5.1"
 
 dependencies {
